@@ -1,0 +1,743 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #1e1e1e;
+  color: #193b39;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(244, 162, 54, 0.55);
+  outline-offset: 3px;
+}
+
+/* Kunci tinggi aplikasi & paksa semua device memakai frame mobile di tengah */
+.app-shell {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #1e1e1e;
+}
+
+.app-frame {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 430px;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  background: #f4f3ef;
+  border: none;
+  box-shadow: 0 18px 56px rgba(0, 0, 0, 0.45);
+}
+
+#main-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  padding-bottom: 12px;
+}
+
+.quran-page {
+  padding-bottom: 170px !important;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Bottom menu selalu berada di bawah frame aplikasi dan tidak ikut tergulir. */
+.bottom-nav {
+  position: relative;
+  z-index: 50;
+  flex: 0 0 auto;
+  width: 100%;
+  height: calc(82px + env(safe-area-inset-bottom));
+  min-height: calc(82px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 4px;
+  padding: 7px 12px max(10px, env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1px solid #edf1ef;
+  border-radius: 25px 25px 0 0;
+  box-shadow: 0 -8px 30px rgba(20, 66, 66, 0.12);
+}
+
+.nav-item {
+  min-width: 0;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: #94a3a1;
+  text-decoration: none;
+  transform: translateY(0);
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.nav-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: transparent;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.nav-label {
+  font-size: 10px;
+  line-height: 1.2;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.nav-item.is-active {
+  color: #14504d;
+  transform: translateY(-7px);
+}
+
+.nav-item.is-active .nav-icon {
+  color: #fff;
+  background: #14504d;
+  box-shadow: 0 5px 14px rgba(20, 80, 77, 0.25);
+}
+
+.nav-item.is-active .nav-label {
+  font-weight: 700;
+}
+
+.page-enter-active,
+.page-leave-active {
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease;
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(5px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-3px);
+}
+
+.font-arabic {
+  font-family: "Amiri", serif;
+}
+
+/* Tampilan frame di layar tablet/desktop agar menyerupai mockup HP */
+@media (min-width: 600px) {
+  .app-shell {
+    padding: 20px 0;
+    background: #1e1e1e;
+  }
+
+  .app-frame {
+    height: calc(100vh - 40px);
+    height: calc(100dvh - 40px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 32px;
+  }
+
+  .bottom-nav {
+    border-radius: 25px 25px 31px 31px;
+  }
+}
+
+@media (max-width: 599px) {
+  .app-frame {
+    max-width: 100%;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+@media (display-mode: standalone) {
+  .app-shell,
+  .app-frame {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Komponen khusus beranda: layer terpisah di bawah ringkasan ibadah. */
+.countdown-panel {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+  background: linear-gradient(125deg, #123f3d 0%, #1e6259 58%, #0d2f2f 100%);
+  box-shadow: 0 12px 28px rgba(13, 47, 47, 0.14);
+}
+
+.countdown-panel::after {
+  content: "";
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  right: -65px;
+  bottom: -105px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 18px rgba(255, 255, 255, 0.035),
+    0 0 0 38px rgba(255, 255, 255, 0.025);
+  pointer-events: none;
+}
+
+.ramadan-banner {
+  position: relative;
+  isolation: isolate;
+  color: white;
+  background: linear-gradient(120deg, #0d2f2f, #1d6659 55%, #8b5a25);
+  box-shadow: 0 12px 28px rgba(13, 47, 47, 0.14);
+}
+
+.ramadan-banner-track {
+  display: flex;
+  width: 100%;
+  transition: transform 900ms cubic-bezier(0.22, 0.8, 0.25, 1);
+}
+
+.ramadan-banner-slide {
+  flex: 0 0 100%;
+  min-height: 168px;
+  padding: 24px 22px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-image:
+    radial-gradient(
+      circle at 85% 25%,
+      rgba(255, 255, 255, 0.16),
+      transparent 32%
+    ),
+    linear-gradient(120deg, rgba(8, 35, 33, 0.2), transparent);
+}
+
+.ramadan-banner-slide h2 {
+  max-width: 290px;
+  margin-top: 8px;
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.ramadan-banner-slide p:last-child {
+  max-width: 300px;
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.ramadan-banner-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.ramadan-banner-dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.45);
+  transition:
+    width 0.25s ease,
+    background 0.25s ease;
+}
+
+.ramadan-banner-dots span.active {
+  width: 17px;
+  background: #f4a236;
+}
+
+/* Pemutar audio global: tetap hidup dan selalu terkunci di dalam lebar 430px. */
+.audio-dock {
+  position: fixed;
+  z-index: 70;
+  left: 50%;
+  bottom: calc(82px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(406px, calc(100vw - 24px));
+  padding: 11px 13px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  color: #fff;
+  background: linear-gradient(
+    120deg,
+    rgba(13, 47, 47, 0.97),
+    rgba(20, 80, 77, 0.97)
+  );
+  box-shadow: 0 12px 34px rgba(9, 35, 34, 0.28);
+  backdrop-filter: blur(16px);
+}
+
+.audio-dock-empty {
+  padding-bottom: 12px;
+}
+
+.audio-dock-hint {
+  color: rgba(230, 248, 243, 0.72);
+  font-size: 9px;
+  margin-top: 1px;
+}
+
+.audio-dock-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin-bottom: 8px;
+}
+
+.audio-dock-art {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f4a236;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.audio-dock-art svg {
+  width: 19px;
+  height: 19px;
+}
+
+.audio-dock-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.audio-dock-kicker {
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  color: #f4c77e;
+  font-weight: 800;
+}
+
+.audio-dock-title {
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.audio-dock-subtitle {
+  font-size: 9px;
+  color: rgba(230, 248, 243, 0.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.audio-dock-close {
+  width: 27px;
+  height: 27px;
+  flex: 0 0 27px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  font-size: 19px;
+  line-height: 1;
+}
+
+.audio-dock audio {
+  display: block;
+  width: 100%;
+  height: 32px;
+}
+
+.audio-dock-error {
+  margin-top: 5px;
+  color: #fed7aa;
+  font-size: 9px;
+}
+
+.audio-dock-enter-active,
+.audio-dock-leave-active {
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.audio-dock-enter-from,
+.audio-dock-leave-to {
+  opacity: 0;
+  transform: translate(-50%, 12px);
+}
+
+.mosque-card iframe {
+  background: #edf3f0;
+}
+
+@media (min-width: 600px) {
+  .audio-dock {
+    bottom: calc(102px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Identitas visual Ramadan Smart: emerald, gold, dan gerak ringan. */
+.boot-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 34px;
+  background:
+    radial-gradient(
+      circle at 50% 38%,
+      rgba(34, 197, 94, 0.18),
+      transparent 34%
+    ),
+    linear-gradient(145deg, #082f2b 0%, #0f5147 55%, #123b35 100%);
+  color: #fff;
+}
+
+.boot-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.boot-logo {
+  width: 86px;
+  height: 86px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.22));
+}
+
+.boot-brand p {
+  margin-top: 16px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+
+.boot-brand span {
+  margin-top: 5px;
+  color: rgba(236, 253, 245, 0.68);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.boot-dots {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 18px;
+}
+
+.boot-dots i {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #10b981;
+  animation: boot-bounce 0.72s ease-in-out infinite alternate;
+}
+
+.boot-dots i:nth-child(2) {
+  background: #f4b942;
+  animation-delay: 0.12s;
+}
+
+.boot-dots i:nth-child(3) {
+  background: #34d399;
+  animation-delay: 0.24s;
+}
+
+.boot-dots i:nth-child(4) {
+  background: #f7cf76;
+  animation-delay: 0.36s;
+}
+
+@keyframes boot-bounce {
+  from {
+    transform: translateY(5px) scale(0.82);
+    opacity: 0.62;
+  }
+  to {
+    transform: translateY(-7px) scale(1.12);
+    opacity: 1;
+  }
+}
+
+.boot-screen-enter-active,
+.boot-screen-leave-active {
+  transition: opacity 0.28s ease;
+}
+
+.boot-screen-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-dots i {
+    animation: none;
+  }
+}
+
+.home-header {
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border: none;
+  background:
+    radial-gradient(
+      circle at 88% 16%,
+      rgba(244, 185, 66, 0.18),
+      transparent 23%
+    ),
+    radial-gradient(
+      circle at 12% 92%,
+      rgba(52, 211, 153, 0.16),
+      transparent 32%
+    ),
+    linear-gradient(128deg, #0b3b36 0%, #14665a 58%, #0d5149 100%);
+  box-shadow: none;
+}
+
+.home-header::after {
+  content: "";
+  position: absolute;
+  right: 26px;
+  bottom: 18px;
+  width: 92px;
+  height: 92px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 14px rgba(255, 255, 255, 0.025),
+    0 0 0 30px rgba(255, 255, 255, 0.018);
+  pointer-events: none;
+}
+
+/* Grid fitur utama beranda: dikunci 3 kolom agar identik di semua device. */
+.quick-actions {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.quick-actions .quick-action {
+  min-width: 0;
+  min-height: 112px;
+  padding: 13px 8px 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid #e9efec;
+  border-radius: 19px;
+  background: #fff;
+  box-shadow: 0 5px 16px rgba(18, 55, 52, 0.045);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.quick-actions .quick-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+}
+
+.quick-actions .quick-title {
+  min-height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.25;
+  font-weight: 800;
+  color: #24413d;
+}
+
+.quick-actions .quick-desc {
+  margin-top: -5px;
+  text-align: center;
+  font-size: 9px;
+  line-height: 1.3;
+  color: #87938f;
+}
+
+.quick-actions .quick-progress {
+  width: 80%;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #edf1ef;
+}
+
+.quick-actions .quick-progress i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: #c99a42;
+  transition: width 0.35s ease;
+}
+
+@media (hover: hover) {
+  .quick-actions .quick-action:hover {
+    transform: translateY(-3px);
+    border-color: #c9e1d6;
+    box-shadow: 0 10px 22px rgba(18, 55, 52, 0.09);
+  }
+}
+
+.quick-actions .quick-action:active {
+  transform: scale(0.97);
+}
+
+.quick-actions .quick-action:focus-visible {
+  outline: 3px solid rgba(20, 128, 99, 0.28);
+  outline-offset: 2px;
+}
+
+/* ===== TEMA RAMADAN GLOBAL (Kecuali Halaman Masjid Terdekat) ===== */
+.quran-page,
+.journal-page,
+.history-page,
+.menu-page {
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(201, 161, 74, 0.08),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 10% 65%,
+      rgba(13, 105, 91, 0.05),
+      transparent 38%
+    ),
+    #f6f4ee !important;
+  min-height: 100%;
+}
+
+/* Hijau emerald + ornamen HANYA di area header atas */
+.ramadan-themed-header {
+  overflow: visible !important;
+  background:
+    radial-gradient(
+      circle at 86% 18%,
+      rgba(201, 161, 74, 0.24),
+      transparent 45%
+    ),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 14px
+    ),
+    linear-gradient(155deg, #0b5a4e 0%, #093d37 60%, #072926 100%) !important;
+  border-bottom: 1.5px solid rgba(201, 161, 74, 0.35);
+  box-shadow: 0 8px 22px rgba(7, 41, 38, 0.16);
+}
+
+.ramadan-themed-header > :not(.ramadan-orn-layer) {
+  position: relative;
+  z-index: 1;
+}
